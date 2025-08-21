@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood-Match - Receive Blood</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #ff4d4d;
+            color: white;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #e03b3b;
+        }
+
+        .error {
+            color: red;
+            margin-top: -10px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            section {
+                padding: 15px;
+                margin: 10px;
+            }
+
+            input, select, button {
+                font-size: 14px;
+            }
+
+            button {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Receive Blood</h1>
+    </header>
+
+    <section>
+        <form id="bloodRequestForm" action="php/receive.php" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <span id="nameError" class="error"></span>
+
+            <label for="blood-type">Blood Type:</label>
+            <select id="blood-type" name="blood-type" required>
+                <option value="" disabled selected>Select your blood type</option>
+                <option value="A+">A+</option>
+                <option value="O+">O+</option>
+                <!-- Add other blood types here -->
+            </select>
+            <span id="bloodTypeError" class="error"></span>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required>
+            <span id="locationError" class="error"></span>
+
+            <button type="submit">Request Blood</button>
+        </form>
+
+        <div id="successMessage" class="success-message">Your request for blood has been submitted!</div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Blood Donation Website</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('bloodRequestForm');
+            const successMessage = document.getElementById('successMessage');
+            const nameInput = document.getElementById('name');
+            const bloodTypeSelect = document.getElementById('blood-type');
+            const locationInput = document.getElementById('location');
+
+            const nameError = document.getElementById('nameError');
+            const bloodTypeError = document.getElementById('bloodTypeError');
+            const locationError = document.getElementById('locationError');
+
+            // Client-side form validation
+            form.addEventListener('submit', function (e) {
+                let isValid = true;
+
+                // Validate name
+                if (nameInput.value.trim() === '') {
+                    nameError.textContent = 'Name is required.';
+                    isValid = false;
+                } else {
+                    nameError.textContent = '';
+                }
+
+                // Validate blood type
+                if (bloodTypeSelect.value === '') {
+                    bloodTypeError.textContent = 'Please select a blood type.';
+                    isValid = false;
+                } else {
+                    bloodTypeError.textContent = '';
+                }
+
+                // Validate location
+                if (locationInput.value.trim() === '') {
+                    locationError.textContent = 'Location is required.';
+                    isValid = false;
+                } else {
+                    locationError.textContent = '';
+                }
+
+                if (!isValid) {
+                    e.preventDefault(); // Prevent form submission if validation fails
+                } else {
+                    // Show success message after successful form submission
+                    e.preventDefault(); // Simulate form submission for the example
+                    successMessage.style.display = 'block';
+                    form.reset();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

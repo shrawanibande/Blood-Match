@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood-Match</title>
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('/mnt/data/DALL·E 2024-09-17 19.29.02 - A medical-themed image showcasing blood donation. The image includes a close-up of a hand donating blood, with a red IV blood bag filling up in the ba.webp');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+        }
+
+        header {
+            background-color: rgba(255, 77, 77, 0.9); /* Semi-transparent */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent for contrast */
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            color: black;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: rgba(51, 51, 51, 0.9); /* Semi-transparent */
+            color: white;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            color: black;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        td {
+            background-color: #f9f9f9;
+        }
+
+        /* Responsive design */
+        @media screen and (max-width: 768px) {
+            table {
+                display: block;
+                width: 100%;
+            }
+
+            table tr {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            table th, table td {
+                display: block;
+                text-align: left;
+                padding: 8px;
+            }
+
+            table th {
+                background-color: #333;
+            }
+
+            table td {
+                background-color: #fff;
+                border: none;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Blood-Match</h1>
+        <nav>
+            <a href="login.html">Login</a> |
+            <a href="donate.html">Donate Blood</a> |
+            <a href="receive.html">Receive Blood</a>
+        </nav>
+    </header>
+
+    <section id="blood-types">
+        <h2>Blood Types and Compatibility</h2>
+        <table id="blood-table">
+            <tr>
+                <th>Blood Type</th>
+                <th>Can Donate To</th>
+                <th>Can Receive From</th>
+            </tr>
+            <tr>
+                <td>A+</td>
+                <td>A+, AB+</td>
+                <td>A+, A-, O+, O-</td>
+            </tr>
+            <tr>
+                <td>O+</td>
+                <td>O+, A+, B+, AB+</td>
+                <td>O+, O-</td>
+            </tr>
+            <!-- Add other blood types here -->
+        </table>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Blood Donation Website <br> mo.(9579923330)</p>
+    </footer>
+
+    <script>
+        // Sample functionality to show/hide table or add interactivity
+        document.addEventListener('DOMContentLoaded', function () {
+            const bloodTable = document.getElementById('blood-table');
+            const bloodRows = bloodTable.querySelectorAll('tr');
+
+            // Click to highlight rows
+            bloodRows.forEach((row, index) => {
+                if (index === 0) return; // Skip header row
+                row.addEventListener('click', () => {
+                    if (row.style.backgroundColor === 'lightgreen') {
+                        row.style.backgroundColor = ''; // Reset background color
+                    } else {
+                        row.style.backgroundColor = 'lightgreen'; // Highlight
+                    }
+                });
+            });
+
+            // Collapse/Expand on mobile
+            if (window.innerWidth <= 768) {
+                let isCollapsed = true;
+                bloodTable.style.display = 'none'; // Collapse initially on mobile
+                const toggleButton = document.createElement('button');
+                toggleButton.textContent = 'Show Blood Type Table';
+                document.querySelector('#blood-types').insertBefore(toggleButton, bloodTable);
+
+                toggleButton.addEventListener('click', () => {
+                    if (isCollapsed) {
+                        bloodTable.style.display = 'block';
+                        toggleButton.textContent = 'Hide Blood Type Table';
+                    } else {
+                        bloodTable.style.display = 'none';
+                        toggleButton.textContent = 'Show Blood Type Table';
+                    }
+                    isCollapsed = !isCollapsed;
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

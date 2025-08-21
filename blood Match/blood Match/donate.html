@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood-Match - Donate Blood</title>
+    <style>
+        /* Inline CSS for styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #ff4d4d;
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        section {
+            padding: 20px;
+            margin: 20px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #ff3333;
+        }
+
+        /* Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            section {
+                margin: 10px;
+                padding: 15px;
+            }
+
+            input[type="text"], select, button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Donate Blood</h1>
+    </header>
+
+    <section>
+        <form id="donation-form" action="php/donate.php" method="post">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required><br>
+
+            <label for="blood-type">Blood Type:</label>
+            <select id="blood-type" name="blood-type" required>
+                <option value="">Select Blood Type</option>
+                <option value="A+">A+</option>
+                <option value="O+">O+</option>
+                <!-- Add other blood types here -->
+            </select><br>
+
+            <label for="location">Location:</label>
+            <input type="text" id="location" name="location" required><br>
+
+            <button type="submit">Donate</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Blood Donation Website</p>
+    </footer>
+
+    <script>
+        // Inline JS for interactivity and validation
+        document.getElementById('donation-form').addEventListener('submit', function (e) {
+            const name = document.getElementById('name').value.trim();
+            const bloodType = document.getElementById('blood-type').value;
+            const location = document.getElementById('location').value.trim();
+
+            // Basic validation
+            if (name === '' || bloodType === '' || location === '') {
+                alert('Please fill in all fields.');
+                e.preventDefault();  // Stop form submission
+                return;
+            }
+
+            // Add success message after form submission
+            alert('Thank you for donating!');
+        });
+    </script>
+</body>
+
+</html>
